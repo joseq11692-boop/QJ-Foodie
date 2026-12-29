@@ -94,13 +94,9 @@ header{position:sticky;top:0;z-index:5;background:var(--vino);color:var(--crema)
 .kitchen{background:var(--vino);color:var(--crema)}
 .kitchen .head p{color:color-mix(in srgb,var(--crema) 80%,transparent)}
 .kitchen .card p{color:color-mix(in srgb,var(--crema) 78%,transparent)}
-.dish{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:stretch}
-.dish .side{display:grid;gap:28px}
-.dish img{width:100%;object-fit:cover;border-radius:18px}
-.dish .main img{aspect-ratio:4/5}
-.dish .side img{aspect-ratio:16/10}
-.dish .txt{margin-top:12px}
-@media(max-width:760px){.dish{grid-template-columns:1fr}}
+.dish{margin:0;max-width:960px}
+.dish img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:18px}
+.dish figcaption{margin-top:14px}
 
 .drinks{background:#0B0507;color:#F6ECDD}
 .drinks .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
@@ -233,18 +229,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="wrap">
       <div class="head">
         <div><p class="kicker">En casa</p><h2>También cocinamos</h2></div>
-        <p>En Qook no nos complicamos los domingos: buen corte, buenos sides y a la mesa.</p>
+        <p>Lo que cocinamos en casa y subimos al feed.</p>
       </div>
-      <div class="dish">
-        <div class="main">
-          <img src="img/new-york.jpg" alt="New York de Pacifico Butcher en tajadas">
-          <div class="txt"><h3>New York de Pacifico Butcher</h3><p style="opacity:.8;margin-top:6px">Acompañado con sides de los amigos de Acha y Nación Sushi: paella, puré, ensalada y Philadelphia roll.</p></div>
-        </div>
-        <div class="side">
-          <div><img src="img/pollo-balcon.jpg" alt="Pollo empanizado en plato verde con vista a la ciudad"><div class="txt"><h3>Pollo empanizado con vista</h3></div></div>
-          <div><img src="img/pollo-lentejas.jpg" alt="Pollo empanizado con arroz y lentejas"><div class="txt"><h3>Pollo, arroz y lentejas</h3></div></div>
-        </div>
-      </div>
+      <figure class="dish">
+        <img src="img/pollo-lentejas.jpg" alt="Pollo empanizado con arroz y lentejas">
+        <figcaption><h3>Pollo empanizado con arroz y lentejas</h3></figcaption>
+      </figure>
     </div>
   </section>
 
