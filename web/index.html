@@ -2,171 +2,170 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qook Foodie</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Sitio web de Qook Foodie, un creador de contenido de comida en Panamá. Muestra sus últimas reseñas con fotos, el viaje gastronómico a Ciudad de México, platos que cocina en casa, la nueva sección Drinks & Party y una calculadora de su escala de puntuación. Diseño en crema, vino y naranja, con un formulario de colaboraciones para restaurantes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: una "comanda" de restaurante como hilo visual — encabezado tipo cartel, tickets con precio y nota, Escala Qook calculable */
-:root{
-  --bg:#FFFDF6; --surface:#FFFFFF; --ink:#1E1A2B; --muted:#625B70; --line:#E6E0D3;
-  --saffron:#F2B200; --saffron-ink:#1E1A2B; --chili:#C9302C;
-  --tile-a:#F6C453; --tile-b:#E7774B; --tile-c:#8FB573; --tile-d:#C98B5C; --tile-e:#D9566B; --tile-f:#7FA5C9;
-  --display:"Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
-  --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#14111B; --surface:#1D1926; --ink:#F3EEE6; --muted:#ABA3B8; --line:#332D3F;
-  --saffron:#F5BE1F; --chili:#EF5B52;
-  --tile-a:#9C7A1E; --tile-b:#A04E2E; --tile-c:#4F7040; --tile-d:#7C5434; --tile-e:#8E3343; --tile-f:#3F6283;
-  color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#14111B; --surface:#1D1926; --ink:#F3EEE6; --muted:#ABA3B8; --line:#332D3F;
-  --saffron:#F5BE1F; --chili:#EF5B52;
-  --tile-a:#9C7A1E; --tile-b:#A04E2E; --tile-c:#4F7040; --tile-d:#7C5434; --tile-e:#8E3343; --tile-f:#3F6283;
-  color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--display);line-height:1.02;text-wrap:balance;margin:0}
-h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.02em}
-h3{font-size:1.3rem;font-weight:800}
+:root{color-scheme:light dark;
+  --bg:light-dark(#F3E9D8,#1C0A14);--surface:light-dark(#FFF9EF,#2A1220);--ink:light-dark(#2B0A1C,#F6ECDD);
+  --muted:light-dark(#6B4A5A,#C9B3BD);--line:light-dark(#E1D2BC,#45253A);
+  --vino:#520E33;--naranja:#F28020;--crema:#F3E9D8;--ink-on-o:#2B0A1C;
+  --display:"Archivo Black","Arial Black",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,3.25rem)}
+h3{font-size:1.2rem}
 p{margin:0}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--saffron);outline-offset:3px;border-radius:4px}
-.label{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-section{padding-block:72px}
-.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:36px}
-.sec-head p{max-width:46ch;color:var(--muted)}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:3px;border-radius:4px}
+.kicker{font-weight:700;color:var(--naranja);font-size:.95rem}
+section{padding-block:80px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:36px}
+.head p{max-width:48ch;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font:700 .95rem var(--body);padding:10px 20px;border-radius:999px;border:2px solid var(--naranja);background:var(--naranja);color:var(--ink-on-o);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn:hover{filter:brightness(1.06)}
 
-/* Header */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:24px;padding-block:14px}
-.logo{font-family:var(--display);font-weight:800;font-size:1.5rem;text-decoration:none;display:flex;align-items:center;gap:8px}
-.logo b{background:var(--saffron);color:var(--saffron-ink);padding:0 8px;border-radius:6px}
+header{position:sticky;top:0;z-index:5;background:var(--vino);color:var(--crema)}
+.nav{display:flex;align-items:center;gap:24px;padding-block:10px}
+.nav .brand{font-family:var(--display);font-size:1.35rem;text-decoration:none}
+.nav .brand span{color:var(--naranja)}
 .nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
-.nav ul a{text-decoration:none;font-weight:500;color:var(--muted)}
-.nav ul a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;font:600 .95rem var(--body);padding:11px 18px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn:hover{transform:translateY(-1px)}
-@media (max-width:760px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+.nav ul a{text-decoration:none;font-weight:600;opacity:.85}
+.nav ul a:hover{opacity:1}
+@media(max-width:900px){.nav ul{display:none}.nav .btn{margin-left:auto}}
 
-/* Hero */
-.hero{padding-block:64px 80px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
-.hero > *{min-width:0}
-.hero h1{font-size:clamp(2.7rem,7.4vw,5.6rem);font-weight:800;letter-spacing:-.035em}
-.hero h1 mark{background:linear-gradient(transparent 58%,var(--saffron) 58%);color:inherit;padding:0 .05em}
-.hero .lede{font-size:1.2rem;color:var(--muted);max-width:40ch;margin-top:24px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-@media (max-width:860px){.hero{grid-template-columns:1fr}}
+.hero{background:var(--vino);color:var(--crema)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding-block:48px 72px}
+.hero .logo{width:min(320px,70%);background:var(--crema);border-radius:18px;padding:16px 22px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);margin-top:28px}
+.hero .lede{font-size:1.15rem;max-width:42ch;margin-top:20px;opacity:.9}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero figure{margin:0;position:relative}
+.hero figure img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;box-shadow:0 30px 60px -30px #000}
+.hero figcaption{position:absolute;left:16px;bottom:16px;background:var(--naranja);color:var(--ink-on-o);font-weight:700;font-size:.9rem;padding:8px 14px;border-radius:999px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero figure img{aspect-ratio:4/5}}
 
-/* Ticket / comanda */
-.ticket{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:26px 24px 30px;font-family:var(--mono);font-size:.88rem;position:relative;transform:rotate(1.5deg);box-shadow:0 18px 40px -24px rgba(30,26,43,.45)}
-.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 8px 0,transparent 7px,var(--surface) 7.5px) 0 0/16px 10px}
-.ticket .t-head{text-align:center;border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:12px}
-.ticket .t-head strong{display:block;font-size:1rem;letter-spacing:.1em}
-.row{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-variant-numeric:tabular-nums}
-.ticket .score{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px;display:flex;justify-content:space-between;align-items:baseline}
-.ticket .score b{font-family:var(--display);font-size:2.8rem;color:var(--chili);line-height:1}
-.example{display:inline-block;margin-top:14px;font-size:.7rem;color:var(--muted)}
-
-/* Ticker de categorías */
-.ticker{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;font-family:var(--display);font-weight:800;font-size:1.4rem;padding-block:14px}
-.ticker span{display:inline-block;padding-right:2rem;animation:roll 38s linear infinite}
-.ticker i{font-style:normal;color:var(--saffron);padding:0 1rem}
+.ticker{background:var(--naranja);color:var(--ink-on-o);overflow:hidden;white-space:nowrap;font-family:var(--display);font-size:1.3rem;padding-block:12px}
+.ticker span{display:inline-block;animation:roll 40s linear infinite}
+.ticker i{font-style:normal;padding:0 1rem;opacity:.55}
 @keyframes roll{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.ticker span{animation:none}.btn:hover{transform:none}}
 
-/* Reseñas */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:600 .85rem var(--body);padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--saffron);border-color:var(--saffron);color:var(--saffron-ink)}
+.chip{font:600 .9rem var(--body);min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--vino);border-color:var(--vino);color:var(--crema)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.grid{grid-template-columns:1fr}}
-.card{display:flex;flex-direction:column;gap:12px}
-.photo{aspect-ratio:4/5;max-width:100%;border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:end;padding:14px;background:var(--tone)}
-.photo::before{content:"";position:absolute;inset:18% 14% 30%;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.45),rgba(255,255,255,0) 60%),rgba(0,0,0,.08)}
-.photo .ph{position:relative;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.85);color:#1E1A2B;padding:4px 8px;border-radius:4px}
-.photo .badge{position:absolute;top:12px;right:12px;font-family:var(--display);font-weight:800;font-size:1.25rem;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 10px;font-variant-numeric:tabular-nums}
-.card .meta{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:.78rem;color:var(--muted)}
-.card p.quote{color:var(--muted);font-size:.98rem}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;gap:10px}
+.card .ph{position:relative}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:var(--line)}
+.card .tag{position:absolute;top:12px;left:12px;background:var(--crema);color:var(--vino);font-weight:700;font-size:.8rem;padding:5px 12px;border-radius:999px}
+.card .where{color:var(--naranja);font-weight:700;font-size:.92rem}
+.card p{color:var(--muted)}
 
-/* Escala Qook */
-.scale{background:var(--surface);border-block:1px solid var(--line)}
+.passport{background:var(--surface);border-block:1px solid var(--line)}
+.trip{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:40px;align-items:center}
+@media(max-width:860px){.trip{grid-template-columns:1fr}}
+.trip ul{margin:20px 0 0;padding-left:20px;color:var(--muted)}
+.trip li+li{margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{font-weight:700;font-size:.9rem;color:var(--vino);background:color-mix(in srgb,var(--naranja) 22%,transparent);padding:5px 12px;border-radius:999px}
+:root[data-theme=dark] .tags span{color:var(--crema)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tags span{color:var(--crema)}}
+.car{position:relative}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 min(78%,380px);margin:0;scroll-snap-align:start}
+.track img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+.track figcaption{font-size:.9rem;color:var(--muted);margin-top:8px}
+.arrows{display:flex;gap:10px;margin-top:14px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:1.2rem;cursor:pointer}
+
+.kitchen{background:var(--vino);color:var(--crema)}
+.kitchen .head p{color:color-mix(in srgb,var(--crema) 80%,transparent)}
+.kitchen .card p{color:color-mix(in srgb,var(--crema) 78%,transparent)}
+.dish{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:stretch}
+.dish .side{display:grid;gap:28px}
+.dish img{width:100%;object-fit:cover;border-radius:18px}
+.dish .main img{aspect-ratio:4/5}
+.dish .side img{aspect-ratio:16/10}
+.dish .txt{margin-top:12px}
+@media(max-width:760px){.dish{grid-template-columns:1fr}}
+
+.drinks{background:#0B0507;color:#F6ECDD}
+.drinks .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.drinks img{width:100%;max-width:520px;margin-inline:auto;border-radius:50%}
+.drinks .kicker{color:#F28020}
+.drinks .tags span{color:#F6ECDD}
+.drinks p{color:#D7C6CC;max-width:46ch;margin-top:18px}
+.drinks .ideas{display:grid;gap:10px;margin-top:24px;padding:0;list-style:none}
+.drinks .ideas li{border-left:3px solid #F28020;padding:4px 0 4px 14px}
+@media(max-width:820px){.drinks .wrap{grid-template-columns:1fr}}
+
 .scale-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.scale-grid > *{min-width:0}
-@media (max-width:860px){.scale-grid{grid-template-columns:1fr}}
-.crit{display:grid;gap:22px}
-.crit label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
-.crit label span{font-family:var(--mono);font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;accent-color:var(--chili);margin-top:6px}
-.result{border:2px solid var(--ink);border-radius:16px;padding:28px;display:grid;gap:10px;align-content:start}
-.result .big{font-family:var(--display);font-weight:800;font-size:clamp(4rem,12vw,6.5rem);line-height:.9;color:var(--chili);font-variant-numeric:tabular-nums}
-.verdict{font-family:var(--display);font-size:1.4rem;font-weight:800}
-.weights{display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:8px}
-.weights div:nth-child(1){flex:40;background:var(--chili)}
-.weights div:nth-child(2){flex:25;background:var(--saffron)}
-.weights div:nth-child(3){flex:20;background:var(--tile-c)}
-.weights div:nth-child(4){flex:15;background:var(--tile-f)}
+@media(max-width:860px){.scale-grid{grid-template-columns:1fr}}
+.crit{display:grid;gap:22px;margin-top:28px}
+.crit label{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.crit label span{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--naranja);margin-top:6px;min-height:28px}
+.weights{display:flex;height:12px;border-radius:99px;overflow:hidden;margin-top:22px}
+.weights div:nth-child(1){flex:40;background:var(--vino)}
+.weights div:nth-child(2){flex:25;background:var(--naranja)}
+.weights div:nth-child(3){flex:20;background:#C25B2A}
+.weights div:nth-child(4){flex:15;background:#D9B98C}
+.result{background:var(--vino);color:var(--crema);border-radius:22px;padding:32px;display:grid;gap:10px}
+.result .big{font-family:var(--display);font-size:clamp(4rem,12vw,6.5rem);line-height:.9;color:var(--naranja);font-variant-numeric:tabular-nums}
+.result .verdict{font-family:var(--display);font-size:1.4rem}
 
-/* Instagram */
-.ig{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
-.ig > *{min-width:0}
-@media (max-width:860px){.ig{grid-template-columns:1fr}}
-.stories{display:flex;gap:16px;flex-wrap:wrap}
-.story{display:grid;justify-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
-.story .ring{width:84px;height:84px;border-radius:50%;padding:3px;background:conic-gradient(var(--saffron),var(--chili),var(--saffron))}
-.story .ring div{width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);background:var(--tone)}
+.ig{background:var(--surface);border-block:1px solid var(--line)}
+.ig .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
+@media(max-width:860px){.ig .wrap{grid-template-columns:1fr}}
+.hls{display:flex;flex-wrap:wrap;gap:22px}
+.hl{display:grid;justify-items:center;gap:8px;font-weight:600;font-size:.92rem;text-decoration:none}
+.hl span.ring{width:96px;height:96px;border-radius:50%;padding:3px;background:conic-gradient(var(--naranja),var(--vino),var(--naranja))}
+@media(max-width:560px){.hls{gap:12px}.hl span.ring{width:72px;height:72px}}
+.hl img{width:100%;height:100%;border-radius:50%;border:3px solid var(--surface);background:#fff;object-fit:cover}
+.hl .dp{background:#0B0507}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:28px}
+.feed img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
 
-/* Colaboraciones */
 .collab{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-.collab > *{min-width:0}
-@media (max-width:860px){.collab{grid-template-columns:1fr}}
-.offer{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:0}
-.offer li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
-.offer li span{font-family:var(--mono);font-size:.82rem;color:var(--muted);white-space:nowrap}
-form{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
-form label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
-input[type=text],select,textarea{font:inherit;font-weight:400;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+@media(max-width:860px){.collab{grid-template-columns:1fr}}
+.offer{list-style:none;padding:0;margin:24px 0 0}
+.offer li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.offer li span{color:var(--muted);white-space:nowrap;font-size:.92rem}
+form{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px}
+form label{display:grid;gap:6px;font-weight:700;font-size:.95rem}
+input[type=text],select,textarea{font:16px var(--body);padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 textarea{min-height:110px;resize:vertical}
-.notice{font-size:.85rem;color:var(--muted)}
-.notice.ok{color:var(--ink);font-weight:600}
+.notice{font-size:.88rem;color:var(--muted)}
+.notice.ok{color:var(--ink);font-weight:700}
 
-footer{border-top:1px solid var(--line);padding-block:32px;color:var(--muted);font-size:.9rem}
+footer{background:var(--vino);color:var(--crema);padding-block:32px;font-size:.92rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-
-/* Mi cocina */
-.kitchen{background:var(--ink);color:var(--bg)}
-.kitchen .label,.kitchen .sec-head p{color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
-.recipes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-@media (max-width:900px){.recipes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.recipes{grid-template-columns:1fr}}
-.recipe{display:flex;flex-direction:column;gap:12px;min-width:0}
-.recipe .photo{aspect-ratio:1/1}
-.specs{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--mono);font-size:.75rem}
-.specs span{border:1px solid color-mix(in srgb,var(--bg) 35%,var(--ink));border-radius:999px;padding:3px 10px}
-.recipe details{border-top:1px dashed color-mix(in srgb,var(--bg) 35%,var(--ink));padding-top:10px}
-.recipe summary{cursor:pointer;font-weight:600;color:var(--saffron)}
-.recipe ul{margin:10px 0 0;padding-left:18px;font-size:.95rem;color:color-mix(in srgb,var(--bg) 80%,var(--ink))}
-.kitchen .btn{background:var(--saffron);border-color:var(--saffron);color:var(--saffron-ink)}
+@media(prefers-reduced-motion:reduce){.ticker span{animation:none}.track{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <header>
   <nav class="wrap nav" aria-label="Principal">
-    <a class="logo" href="#inicio"><b>Qook</b> Foodie</a>
+    <a class="brand" href="#inicio">Qook <span>Foodie</span></a>
     <ul>
       <li><a href="#resenas">Reseñas</a></li>
-      <li><a href="#cocina">Mi cocina</a></li>
+      <li><a href="#viajes">Viajes</a></li>
+      <li><a href="#cocina">En casa</a></li>
+      <li><a href="#drinks">Drinks &amp; Party</a></li>
       <li><a href="#escala">Escala Qook</a></li>
-      <li><a href="#instagram">Instagram</a></li>
       <li><a href="#colabora">Colabora</a></li>
     </ul>
     <a class="btn" href="https://www.instagram.com/qookfoodie/" target="_blank" rel="noopener">@qookfoodie</a>
@@ -174,176 +173,212 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </header>
 
 <main id="inicio">
-  <div class="wrap hero">
-    <div>
-      <p class="label">Panamá · Reseñas · Recetas caseras</p>
-      <h1 style="margin-top:14px">Pruebo la comida de Panamá para que tú sepas <mark>dónde vale la pena.</mark></h1>
-      <p class="lede">Reseño fondas y restaurantes con la Escala Qook, y también cocino en casa y subo mis platos con la receta.</p>
-      <div class="cta">
-        <a class="btn" href="#resenas">Ver reseñas</a>
-        <a class="btn ghost" href="#cocina">Ver mis recetas</a>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <img class="logo" src="img/logo.png" alt="Qook Foodie">
+        <h1>Probamos la comida de Panamá y el mundo para contarte dónde vale la pena.</h1>
+        <p class="lede">Restaurantes, viajes gastronómicos, lo que cocinamos en casa los domingos y, ahora, drinks &amp; party.</p>
+        <div class="cta">
+          <a class="btn" href="#resenas">Ver lo último</a>
+          <a class="btn ghost" href="https://www.instagram.com/qookfoodie/" target="_blank" rel="noopener">Seguir en Instagram</a>
+        </div>
       </div>
+      <figure>
+        <img src="img/mesa-new-york.jpg" alt="Mesa con New York de Pacifico Butcher, ensalada, paella, puré y Philadelphia roll">
+        <figcaption>Domingo en casa · New York de Pacifico Butcher</figcaption>
+      </figure>
     </div>
-    <aside class="ticket" aria-label="Última reseña">
-      <div class="t-head"><strong>COMANDA #0127</strong>Última visita · mesa 4</div>
-      <div class="row"><span>1× Sancocho de gallina</span><span>$4.50</span></div>
-      <div class="row"><span>1× Patacones</span><span>$2.00</span></div>
-      <div class="row"><span>1× Chicheme</span><span>$1.50</span></div>
-      <div class="row" style="margin-top:8px"><span>Sabor</span><span>9.0</span></div>
-      <div class="row"><span>Precio</span><span>9.5</span></div>
-      <div class="row"><span>Experiencia</span><span>7.5</span></div>
-      <div class="row"><span>¿Volvería?</span><span>Sí</span></div>
-      <div class="score"><span>ESCALA QOOK</span><b>8.8</b></div>
-      <span class="example">Ejemplo · reemplazar con tu reseña real</span>
-    </aside>
   </div>
 
-  <div class="ticker" aria-hidden="true"><span>Sancocho <i>/</i> Patacones <i>/</i> Carimañolas <i>/</i> Ceviche de corvina <i>/</i> Hojaldras <i>/</i> Arroz con pollo <i>/</i> Raspao <i>/</i> Tamal de olla <i>/</i> Sancocho <i>/</i> Patacones <i>/</i> Carimañolas <i>/</i> Ceviche de corvina <i>/</i> Hojaldras <i>/</i> Arroz con pollo <i>/</i> Raspao <i>/</i> Tamal de olla <i>/</i></span></div>
+  <div class="ticker" aria-hidden="true"><span>Panamá <i>✦</i> CDMX <i>✦</i> Burgers <i>✦</i> Tacos <i>✦</i> Cortes <i>✦</i> Pizza <i>✦</i> Café <i>✦</i> Drinks &amp; Party <i>✦</i> Panamá <i>✦</i> CDMX <i>✦</i> Burgers <i>✦</i> Tacos <i>✦</i> Cortes <i>✦</i> Pizza <i>✦</i> Café <i>✦</i> Drinks &amp; Party <i>✦</i> </span></div>
 
   <section id="resenas">
     <div class="wrap">
-      <div class="sec-head">
-        <div><p class="label">Reseñas · ejemplos</p><h2 style="margin-top:8px">Lo último que probé</h2></div>
-        <div class="chips" role="group" aria-label="Filtrar reseñas">
+      <div class="head">
+        <div><p class="kicker">Lo último en el feed</p><h2>Lo que hemos probado</h2></div>
+        <div class="chips" role="group" aria-label="Filtrar">
           <button class="chip" type="button" data-f="todo" aria-pressed="true">Todo</button>
-          <button class="chip" type="button" data-f="callejera" aria-pressed="false">Callejera</button>
-          <button class="chip" type="button" data-f="restaurante" aria-pressed="false">Restaurante</button>
-          <button class="chip" type="button" data-f="postre" aria-pressed="false">Postres</button>
+          <button class="chip" type="button" data-f="panama" aria-pressed="false">Panamá</button>
+          <button class="chip" type="button" data-f="viajes" aria-pressed="false">Viajes</button>
+          <button class="chip" type="button" data-f="casa" aria-pressed="false">En casa</button>
         </div>
       </div>
       <div class="grid" id="grid"></div>
     </div>
   </section>
 
-  <section id="cocina" class="kitchen">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><p class="label">Mi cocina · ejemplos</p><h2 style="margin-top:8px">También cocino</h2></div>
-        <p>Recetas que preparo en casa y subo a Instagram, con tiempo, porciones y lo que necesitas. Si las haces, etiquétame.</p>
+  <section id="viajes" class="passport">
+    <div class="wrap trip">
+      <div>
+        <p class="kicker">Viaje gastronómico · CDMX</p>
+        <h2>La Oncemil</h2>
+        <p style="color:var(--muted);margin-top:16px;max-width:44ch">Primer post de nuestro viaje gastronómico a Ciudad de México. Una experiencia que vale la pena.</p>
+        <ul>
+          <li>El taco de Wagyu A5, el plato estrella.</li>
+          <li>La tostada de atún, para el contraste mar y tierra.</li>
+          <li>Les dejamos la carta por si van. Si van, nos cuentan.</li>
+        </ul>
+        <div class="tags"><span>#QookPassport</span><span>#QookCDMX</span></div>
       </div>
-      <div class="recipes" id="recipes"></div>
-      <div style="margin-top:36px"><a class="btn" href="https://www.instagram.com/qookfoodie/" target="_blank" rel="noopener">Ver mis platos en Instagram</a></div>
+      <div class="car">
+        <div class="track" id="track" tabindex="0" aria-label="Fotos de La Oncemil"></div>
+        <div class="arrows"><button type="button" id="prev" aria-label="Foto anterior">←</button><button type="button" id="next" aria-label="Foto siguiente">→</button></div>
+      </div>
     </div>
   </section>
 
-  <section id="escala" class="scale">
+  <section id="cocina" class="kitchen">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="kicker">En casa</p><h2>También cocinamos</h2></div>
+        <p>En Qook no nos complicamos los domingos: buen corte, buenos sides y a la mesa.</p>
+      </div>
+      <div class="dish">
+        <div class="main">
+          <img src="img/new-york.jpg" alt="New York de Pacifico Butcher en tajadas">
+          <div class="txt"><h3>New York de Pacifico Butcher</h3><p style="opacity:.8;margin-top:6px">Acompañado con sides de los amigos de Acha y Nación Sushi: paella, puré, ensalada y Philadelphia roll.</p></div>
+        </div>
+        <div class="side">
+          <div><img src="img/pollo-balcon.jpg" alt="Pollo empanizado en plato verde con vista a la ciudad"><div class="txt"><h3>Pollo empanizado con vista</h3></div></div>
+          <div><img src="img/pollo-lentejas.jpg" alt="Pollo empanizado con arroz y lentejas"><div class="txt"><h3>Pollo, arroz y lentejas</h3></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="drinks" class="drinks">
+    <div class="wrap">
+      <img src="img/drinks-party.jpg" alt="Logo Qook Foodie Drinks &amp; Party con un old fashioned y dos botellas brindando">
+      <div>
+        <p class="kicker">Nueva sección</p>
+        <h2>Drinks &amp; Party</h2>
+        <p>Cocteles, cervezas, bares y las noches que valen la pena. Lo mismo que hacemos con la comida, ahora con lo que se toma.</p>
+        <ul class="ideas">
+          <li>Bares y coctelerías de Panamá</li>
+          <li>Cervezas artesanales, como la de Diablo Sucio</li>
+          <li>Planes de fin de semana y eventos</li>
+        </ul>
+        <div class="tags"><span>#QookDrinks</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="escala">
     <div class="wrap scale-grid">
       <div>
-        <p class="label">Mi sistema</p>
-        <h2 style="margin-top:8px">La Escala Qook</h2>
+        <p class="kicker">Nuestro sistema</p>
+        <h2>La Escala Qook</h2>
         <p style="color:var(--muted);margin-top:16px;max-width:44ch">Cuatro criterios con peso fijo, siempre los mismos. Mueve los controles y calcula la nota de tu último lugar.</p>
         <div class="weights" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
-        <div class="crit" style="margin-top:28px">
+        <div class="crit">
           <div><label for="c-sabor">Sabor <span>40% · <output id="o-sabor">9.0</output></span></label><input id="c-sabor" type="range" min="1" max="10" step="0.5" value="9" data-w="0.40"></div>
-          <div><label for="c-precio">Calidad-precio <span>25% · <output id="o-precio">9.5</output></span></label><input id="c-precio" type="range" min="1" max="10" step="0.5" value="9.5" data-w="0.25"></div>
-          <div><label for="c-exp">Experiencia <span>20% · <output id="o-exp">7.5</output></span></label><input id="c-exp" type="range" min="1" max="10" step="0.5" value="7.5" data-w="0.20"></div>
+          <div><label for="c-precio">Calidad-precio <span>25% · <output id="o-precio">8.0</output></span></label><input id="c-precio" type="range" min="1" max="10" step="0.5" value="8" data-w="0.25"></div>
+          <div><label for="c-exp">Experiencia <span>20% · <output id="o-exp">8.5</output></span></label><input id="c-exp" type="range" min="1" max="10" step="0.5" value="8.5" data-w="0.20"></div>
           <div><label for="c-volver">¿Volvería? <span>15% · <output id="o-volver">9.0</output></span></label><input id="c-volver" type="range" min="1" max="10" step="0.5" value="9" data-w="0.15"></div>
         </div>
       </div>
       <div class="result" aria-live="polite">
-        <span class="label">Nota final</span>
-        <span class="big" id="total">8.8</span>
+        <span style="font-weight:700">Nota final</span>
+        <span class="big" id="total">8.7</span>
         <span class="verdict" id="verdict">Ve esta semana.</span>
-        <p style="color:var(--muted)" id="verdict-sub">Un lugar que recomiendo sin dudar.</p>
+        <p style="opacity:.85" id="verdict-sub">Un lugar que recomendamos sin dudar.</p>
       </div>
     </div>
   </section>
 
-  <section id="instagram">
-    <div class="wrap ig">
+  <section class="ig">
+    <div class="wrap">
       <div>
-        <p class="label">Historias destacadas</p>
-        <h2 style="margin-top:8px">Sígueme en Instagram</h2>
-        <p style="color:var(--muted);margin-top:16px;max-width:42ch">Las visitas en vivo, los lugares nuevos y las votaciones de dónde voy después salen primero en mis historias.</p>
-        <div class="cta" style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap">
-          <a class="btn" href="https://www.instagram.com/qookfoodie/" target="_blank" rel="noopener">Abrir @qookfoodie</a>
-        </div>
+        <p class="kicker">Historias destacadas</p>
+        <h2>Síguenos en Instagram</h2>
+        <p style="color:var(--muted);margin-top:16px;max-width:42ch">Las visitas en vivo, los lugares nuevos y las encuestas de a dónde vamos después salen primero en las historias.</p>
+        <div style="margin-top:24px"><a class="btn" href="https://www.instagram.com/qookfoodie/" target="_blank" rel="noopener">Abrir @qookfoodie</a></div>
       </div>
-      <div class="stories">
-        <div class="story"><div class="ring"><div style="--tone:var(--tile-b)"></div></div>Fondas</div>
-        <div class="story"><div class="ring"><div style="--tone:var(--tile-a)"></div></div>Mi cocina</div>
-        <div class="story"><div class="ring"><div style="--tone:var(--tile-e)"></div></div>Postres</div>
-        <div class="story"><div class="ring"><div style="--tone:var(--tile-c)"></div></div>Ruta en carro</div>
-        <div class="story"><div class="ring"><div style="--tone:var(--tile-f)"></div></div>Mariscos</div>
+      <div>
+        <div class="hls">
+          <a class="hl" href="#resenas"><span class="ring"><img src="img/hl-resenas.png" alt=""></span>Reseñas</a>
+          <a class="hl" href="#cocina"><span class="ring"><img src="img/hl-cocina.png" alt=""></span>Cocina</a>
+          <a class="hl" href="#viajes"><span class="ring"><img src="img/hl-viajes.png" alt=""></span>Viajes</a>
+          <a class="hl" href="#drinks"><span class="ring"><img class="dp" src="img/drinks-party.jpg" alt=""></span>Drinks</a>
+        </div>
+        <div class="feed" id="feed"></div>
       </div>
     </div>
   </section>
 
-  <section id="colabora" style="padding-top:0">
+  <section id="colabora">
     <div class="wrap collab">
       <div>
-        <p class="label">Para restaurantes y marcas</p>
-        <h2 style="margin-top:8px">Trabajemos juntos</h2>
-        <p style="color:var(--muted);margin-top:16px;max-width:44ch">Toda colaboración se declara en el video. La nota de la Escala Qook no se vende.</p>
+        <p class="kicker">Para restaurantes y marcas</p>
+        <h2>Trabajemos juntos</h2>
+        <p style="color:var(--muted);margin-top:16px;max-width:44ch">Toda colaboración se declara en el post. La nota de la Escala Qook no se vende.</p>
         <ul class="offer">
-          <li>Reseña en video (Reel / TikTok)<span>1 video</span></li>
+          <li>Post o reel en el feed<span>1 publicación</span></li>
           <li>Cobertura en historias<span>3–5 historias</span></li>
           <li>Fotos del menú para tus redes<span>10 fotos</span></li>
-          <li>Receta con tu producto<span>1 video + receta</span></li>
-          <li>Evento o apertura<span>a cotizar</span></li>
+          <li>Receta con tu producto<span>1 reel + receta</span></li>
+          <li>Evento, apertura o noche de drinks<span>a cotizar</span></li>
         </ul>
       </div>
       <form id="form" novalidate>
-        <label for="f-nombre">Nombre del negocio<input id="f-nombre" type="text" required placeholder="Fonda Doña Mari"></label>
+        <label for="f-nombre">Nombre del negocio<input id="f-nombre" type="text" required placeholder="Tu restaurante o bar"></label>
         <label for="f-tipo">Tipo de colaboración
-          <select id="f-tipo"><option>Reseña en video</option><option>Historias</option><option>Fotos del menú</option><option>Receta con mi producto</option><option>Evento o apertura</option></select>
+          <select id="f-tipo"><option>Post o reel</option><option>Historias</option><option>Fotos del menú</option><option>Receta con mi producto</option><option>Evento o drinks</option></select>
         </label>
-        <label for="f-msg">Mensaje<textarea id="f-msg" placeholder="Cuéntame del lugar y del plato que quieres que pruebe."></textarea></label>
+        <label for="f-msg">Mensaje<textarea id="f-msg" placeholder="Cuéntanos del lugar y qué quieres que probemos."></textarea></label>
         <button class="btn" type="submit" style="justify-self:start">Enviar propuesta</button>
-        <p class="notice" id="f-note">Modelo de prueba: el formulario todavía no envía mensajes. Por ahora, escríbeme por mensaje directo en Instagram.</p>
+        <p class="notice" id="f-note">El formulario todavía no envía mensajes. Por ahora, escríbenos por mensaje directo en Instagram.</p>
       </form>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap"><span>Qook Foodie · Reseñas honestas y recetas caseras</span><a href="https://www.instagram.com/qookfoodie/" target="_blank" rel="noopener">Instagram @qookfoodie</a></div></footer>
+<footer><div class="wrap"><span>Qook Foodie · Panamá</span><a href="https://www.instagram.com/qookfoodie/" target="_blank" rel="noopener">Instagram @qookfoodie</a></div></footer>
 
 <script>
-const REVIEWS=[
-  {n:"Ceviche de corvina",l:"Kiosco de mariscos",c:"callejera",p:"$5",s:9.1,t:"--tile-c",q:"Limón justo, corvina fresca y ají chombo que despierta."},
-  {n:"Hojaldras con bistec",l:"Fonda de barrio",c:"callejera",p:"$3.50",s:8.6,t:"--tile-a",q:"El desayuno panameño que arregla cualquier mañana."},
-  {n:"Carimañolas de carne",l:"Puesto de la esquina",c:"callejera",p:"$1",s:7.8,t:"--tile-d",q:"Crujientes por fuera, falta un poco de relleno."},
-  {n:"Arroz con pollo y tajadas",l:"Restaurante familiar",c:"restaurante",p:"$7",s:8.2,t:"--tile-b",q:"Porción generosa, tajadas bien maduras."},
-  {n:"Pescado frito entero",l:"Restaurante de playa",c:"restaurante",p:"$14",s:7.4,t:"--tile-f",q:"Buen pescado, el patacón llegó frío."},
-  {n:"Raspao con leche condensada",l:"Carrito del parque",c:"postre",p:"$1.50",s:8.9,t:"--tile-e",q:"El mejor remedio contra el calor de mediodía."}
+{
+const POSTS=[
+  {i:"oncemil-02-taco.jpg",c:"viajes",tag:"CDMX",w:"La Oncemil",n:"Taco de Wagyu A5",q:"Definitivamente una experiencia que vale la pena."},
+  {i:"easy-burger.jpg",c:"panama",tag:"Panamá",w:"Easy Burger",n:"Pollo crujiente + burger",q:"Almuerzo con vista. Cuando el pollo cruje así, ya sabes que va a estar bueno."},
+  {i:"new-york.jpg",c:"casa",tag:"En casa",w:"Pacifico Butcher",n:"New York de domingo",q:"No nos complicamos los domingos: buen corte y buenos sides."},
+  {i:"oncemil-01-tostada.jpg",c:"viajes",tag:"CDMX",w:"La Oncemil",n:"Tostada de atún",q:"Nos encantó para el contraste mar y tierra."},
+  {i:"diablo-sucio.jpg",c:"panama",tag:"Panamá",w:"Diablo Sucio",n:"Una fría",q:"Cerveza para acompañar la noche."},
+  {i:"pollo-balcon.jpg",c:"casa",tag:"En casa",w:"Hecho en casa",n:"Pollo empanizado",q:"De la cocina al balcón."}
 ];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const grid=document.getElementById('grid');
-function render(f){
-  grid.innerHTML=REVIEWS.filter(r=>f==='todo'||r.c===f).map(r=>`
-    <article class="card">
-      <div class="photo" style="--tone:var(${r.t})"><span class="badge">${r.s.toFixed(1)}</span><span class="ph">Tu foto aquí</span></div>
-      <div class="meta"><span>${r.l}</span><span>${r.p}</span></div>
-      <h3>${r.n}</h3>
-      <p class="quote">${r.q}</p>
-    </article>`).join('');
-}
+const render=f=>{grid.innerHTML=POSTS.filter(p=>f==='todo'||p.c===f).map(p=>`
+  <article class="card">
+    <div class="ph"><img src="img/${p.i}" alt="${esc(p.n)}" loading="lazy"><span class="tag">${esc(p.tag)}</span></div>
+    <span class="where">${esc(p.w)}</span>
+    <h3>${esc(p.n)}</h3>
+    <p>${esc(p.q)}</p>
+  </article>`).join('')};
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
   render(b.dataset.f);
 }));
 render('todo');
 
-const RECIPES=[
-  {n:"Sancocho de gallina",t:"--tile-a",time:"1 h 30 min",por:"6 porciones",lvl:"Fácil",ing:["1 gallina de patio en presas","2 lb de ñame","Culantro, cebolla y ajo","Orégano y sal al gusto"]},
-  {n:"Ceviche de corvina",t:"--tile-c",time:"25 min",por:"4 porciones",lvl:"Fácil",ing:["1 lb de corvina en cubos","Jugo de 12 limones","Cebolla morada y culantro","Ají chombo sin semillas"]},
-  {n:"Patacones con ropa vieja",t:"--tile-b",time:"1 h 10 min",por:"4 porciones",lvl:"Media",ing:["3 plátanos verdes","1 lb de falda de res","Pimentón, cebolla y tomate","Aceite para freír"]}
-];
-document.getElementById('recipes').innerHTML=RECIPES.map(r=>`
-  <article class="recipe">
-    <div class="photo" style="--tone:var(${r.t})"><span class="ph">Foto de tu plato</span></div>
-    <h3>${r.n}</h3>
-    <div class="specs"><span>${r.time}</span><span>${r.por}</span><span>${r.lvl}</span></div>
-    <details><summary>Ingredientes</summary><ul>${r.ing.map(i=>`<li>${i}</li>`).join('')}</ul></details>
-  </article>`).join('');
+const TRIP=[["oncemil-02-taco.jpg","Taco de Wagyu A5"],["oncemil-01-tostada.jpg","Tostada de atún"],["oncemil-03-comal.jpg","Tortillas al comal"],["oncemil-04-ambiente.jpg","El ambiente"],["oncemil-05-papitas.jpg","Para picar"],["oncemil-06-menu.jpg","La carta"]];
+const track=document.getElementById('track');
+track.innerHTML=TRIP.map(([i,t])=>`<figure><img src="img/${i}" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('');
+const step=d=>{const f=track.querySelector('figure');track.scrollBy({left:d*(f.offsetWidth+14),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+document.getElementById('feed').innerHTML=["burger.jpg","pizzas.jpg","sandwich.jpg","mesa-new-york.jpg","oncemil-04-ambiente.jpg","pollo-lentejas.jpg"].map(i=>`<img src="img/${i}" alt="" loading="lazy">`).join('');
 
 const ids=['sabor','precio','exp','volver'];
-function calc(){
+const calc=()=>{
   let t=0;
-  ids.forEach(id=>{const el=document.getElementById('c-'+id);const v=+el.value;t+=v*+el.dataset.w;document.getElementById('o-'+id).textContent=v.toFixed(1)});
+  ids.forEach(id=>{const el=document.getElementById('c-'+id),v=+el.value;t+=v*+el.dataset.w;document.getElementById('o-'+id).textContent=v.toFixed(1)});
   document.getElementById('total').textContent=t.toFixed(1);
-  const [v,s]=t>=8.5?["Ve esta semana.","Un lugar que recomiendo sin dudar."]:t>=7?["Vale la pena.","Bueno, con detalles por mejorar."]:t>=5?["Solo si estás cerca.","No es un viaje especial."]:["Sáltatelo.","Hay mejores opciones por el mismo precio."];
+  const [v,s]=t>=8.5?["Ve esta semana.","Un lugar que recomendamos sin dudar."]:t>=7?["Vale la pena.","Bueno, con detalles por mejorar."]:t>=5?["Solo si estás cerca.","No es para un viaje especial."]:["Sáltatelo.","Hay mejores opciones por el mismo precio."];
   document.getElementById('verdict').textContent=v;document.getElementById('verdict-sub').textContent=s;
-}
+};
 ids.forEach(id=>document.getElementById('c-'+id).addEventListener('input',calc));
 calc();
 
@@ -352,8 +387,11 @@ document.getElementById('form').addEventListener('submit',e=>{
   const note=document.getElementById('f-note');
   if(!document.getElementById('f-nombre').value.trim()){note.className='notice';note.textContent='Escribe el nombre del negocio para continuar.';return}
   note.className='notice ok';
-  note.textContent='Propuesta lista. Este modelo aún no envía mensajes: mándala por mensaje directo a @qookfoodie en Instagram.';
+  note.textContent='Propuesta lista. El formulario aún no envía mensajes: mándala por mensaje directo a @qookfoodie en Instagram.';
+  e.target.reset();
 });
+}
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
