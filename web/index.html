@@ -38,6 +38,7 @@ header{position:sticky;top:0;z-index:5;background:var(--vino);color:var(--crema)
 .nav{display:flex;align-items:center;gap:24px;padding-block:10px}
 .nav .brand{font-family:var(--display);font-size:1.35rem;text-decoration:none}
 .nav .brand span{color:var(--naranja)}
+.nav .brand{display:flex;align-items:center;gap:10px}.nav .brand img{width:36px;height:36px;border-radius:9px}
 .nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
 .nav ul a{text-decoration:none;font-weight:600;opacity:.85}
 .nav ul a:hover{opacity:1}
@@ -45,7 +46,7 @@ header{position:sticky;top:0;z-index:5;background:var(--vino);color:var(--crema)
 
 .hero{background:var(--vino);color:var(--crema)}
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding-block:48px 72px}
-.hero .logo{width:min(320px,70%);background:var(--crema);border-radius:18px;padding:16px 22px}
+.hero .logo{width:min(220px,48%);aspect-ratio:1;border-radius:28px;box-shadow:0 20px 40px -24px #000}
 .hero h1{font-size:clamp(2.4rem,6vw,4.4rem);margin-top:28px}
 .hero .lede{font-size:1.15rem;max-width:42ch;margin-top:20px;opacity:.9}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -159,7 +160,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <header>
   <nav class="wrap nav" aria-label="Principal">
-    <a class="brand" href="#inicio">Qook <span>Foodie</span></a>
+    <a class="brand" href="#inicio"><img src="img/qook-icono.jpg" alt="">Qook <span>Foodie</span></a>
     <ul>
       <li><a href="#resenas">Reseñas</a></li>
       <li><a href="#viajes">Viajes</a></li>
@@ -176,7 +177,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="hero">
     <div class="wrap">
       <div>
-        <img class="logo" src="img/logo.png" alt="Qook Foodie">
+        <img class="logo" src="img/qook-original.jpg" alt="Logo de Qook">
         <h1>Probamos la comida de Panamá y el mundo para contarte dónde vale la pena.</h1>
         <p class="lede">Restaurantes, viajes gastronómicos, lo que cocinamos en casa los domingos y, ahora, drinks &amp; party.</p>
         <div class="cta">
